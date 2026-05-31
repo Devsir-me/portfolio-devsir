@@ -1,60 +1,129 @@
-// DevSir Portfolio - Dev Nasir
-// Enhanced with animations, interactive elements, and mobile responsiveness
+// DevSir Portfolio - Professional Edition
+// Dark Editorial Aesthetic with Refined Interactions
 
 import { useState, useEffect, useRef } from "react";
+import { FaGithub, FaLinkedin, FaXTwitter, FaEnvelope } from "react-icons/fa6";
+import { FaReact, FaNodeJs, FaDatabase, FaDocker, FaAws, FaGitAlt, FaCode, FaServer, FaToolbox, FaRobot, FaMobile, FaBrain } from "react-icons/fa6";
 
-const NAV_LINKS = ["Home", "Skills", "Projects", "Contact"];
+// ========================================
+// Data
+// ========================================
+
+const NAV_LINKS = [
+  { name: "Home", href: "#home" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Contact", href: "#contact" },
+];
 
 const SKILLS = [
-  { category: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "HTML/CSS"] },
-  { category: "Backend", items: ["Node.js", "Express.js", "REST APIs", "JWT Auth"] },
-  { category: "Database", items: ["MongoDB", "Mongoose", "Atlas", "Redis"] },
-  { category: "Tools", items: ["Git", "GitHub", "Render", "VS Code"] },
+  {
+    category: "Frontend",
+    icon: FaReact,
+    items: ["React.js", "Next.js", "Tailwind CSS", "TypeScript", "HTML5", "CSS3", "JavaScript", "Redux"],
+  },
+  {
+    category: "Backend",
+    icon: FaNodeJs,
+    items: ["Node.js", "Express.js", "REST APIs", "GraphQL", "Python", "FastAPI", "JWT", "Authentication"],
+  },
+  {
+    category: "Database",
+    icon: FaDatabase,
+    items: ["MongoDB", "Mongoose", "PostgreSQL", "Redis", "SQL", "NoSQL", "Prisma", "ORM"],
+  },
+  {
+    category: "Tools & DevOps",
+    icon: FaToolbox,
+    items: ["Git", "GitHub", "Streamlit", "VS Code", "Postman", "Docker", "AWS", "CI/CD", "Vercel", "Netlify", "Nginx", "Linux"],
+  },
+  {
+    category: "AI Agents",
+    icon: FaRobot,
+    items: ["LangChain", "OpenAI API", "RAG Systems", "Vector Databases", "LLM Integration", "Prompt Engineering", "AI Automation", "Chatbots"],
+  },
+  {
+    category: "Mobile Apps",
+    icon: FaMobile,
+    items: ["React Native", "Flutter", "Expo", "Firebase", "Mobile UI/UX", "App Store Deployment", "Push Notifications", "Offline Storage"],
+  },
 ];
 
 const PROJECTS = [
   {
-    title: "CRM System",
-    desc: "A full-featured Customer Relationship Management system built with MERN stack. Manage leads, clients, and sales pipeline.",
+    title: "Devsir CRM System",
+    desc: "Full-featured Customer Relationship Management system with lead tracking, pipeline management, and analytics dashboard.",
     tags: ["React", "Node.js", "MongoDB", "Express"],
     link: "https://crm.devsir.me",
-    color: "#0a0a0a",
+    icon: "📊",
   },
   {
-    title: "E-Commerce Platform",
-    desc: "Complete ecommerce solution with product management, cart, orders, and payment integration built on MERN.",
+    title: "Nexir E-Commerce",
+    desc: "Complete e-commerce platform with product management, cart, orders, payment integration, and admin panel.",
     tags: ["React", "Node.js", "MongoDB", "Stripe"],
     link: "https://shop.devsir.me",
-    color: "#0a0a0a",
+    icon: "🛒",
   },
   {
-    title: "Project Three",
-    desc: "Description of your third project goes here. Replace with your actual project details and live link.",
-    tags: ["React", "Express", "MongoDB"],
-    link: "#",
-    color: "#0a0a0a",
+    title: "Essay Elevate Chatbot",
+    desc: "AI-powered conversational chatbot helping students improve essay writing through real-time feedback.",
+    tags: ["Python", "LLaMA 3", "Streamlit"],
+    link: "https://essay.devsir.me",
+    icon: "✍",
   },
 ];
 
 const SOCIAL_LINKS = [
-  { name: "GitHub", href: "https://github.com", icon: "G" },
-  { name: "LinkedIn", href: "https://linkedin.com", icon: "in" },
-  { name: "Email", href: "mailto:hello@devsir.me", icon: "@" },
+  { name: "GitHub", href: "https://github.com/mnasirk97", icon: FaGithub },
+  { name: "LinkedIn", href: "https://linkedin.com/in/mnasirk97", icon: FaLinkedin },
+  { name: "Twitter", href: "https://twitter.com/mnasirk97", icon: FaXTwitter },
+  // { name: "Email", href: "mailto:dev.mnasirk@gmail.com", icon: FaEnvelope },
 ];
 
-// Hooks
-function useInView(threshold = 0.15) {
+const STATS = [
+  { number: "50+", label: "Projects Completed" },
+  { number: "3+", label: "Years Experience" },
+  { number: "30+", label: "Happy Clients" },
+  { number: "99%", label: "Client Satisfaction" },
+];
+
+const TYPING_TEXTS = [
+  "Full-Stack Developer",
+  "MERN Stack Expert",
+  "UI/UX Enthusiast",
+  "Problem Solver",
+];
+
+// ========================================
+// Custom Hooks
+// ========================================
+
+function useInView(threshold = 0.1) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
+
   useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
   }, [threshold]);
+
   return [ref, inView];
 }
 
-function useTypingText(texts, typingSpeed = 80, deleteSpeed = 40, pauseDuration = 2000) {
+function useTypingEffect(texts, speed = 80, deleteSpeed = 40, pauseDuration = 2000) {
   const [displayText, setDisplayText] = useState("");
   const [index, setIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -67,793 +136,633 @@ function useTypingText(texts, typingSpeed = 80, deleteSpeed = 40, pauseDuration 
 
   useEffect(() => {
     if (!started) return;
+
     const currentText = texts[index % texts.length];
 
     if (!isDeleting) {
       if (displayText.length < currentText.length) {
-        const timeout = setTimeout(() => {
-          setDisplayText(currentText.slice(0, displayText.length + 1));
-        }, typingSpeed);
-        return () => clearTimeout(timeout);
+        const timer = setTimeout(
+          () => setDisplayText(currentText.slice(0, displayText.length + 1)),
+          speed
+        );
+        return () => clearTimeout(timer);
       } else {
-        const timeout = setTimeout(() => setIsDeleting(true), pauseDuration);
-        return () => clearTimeout(timeout);
+        const timer = setTimeout(() => setIsDeleting(true), pauseDuration);
+        return () => clearTimeout(timer);
       }
     } else {
       if (displayText.length > 0) {
-        const timeout = setTimeout(() => {
-          setDisplayText(displayText.slice(0, -1));
-        }, deleteSpeed);
-        return () => clearTimeout(timeout);
+        const timer = setTimeout(
+          () => setDisplayText(displayText.slice(0, -1)),
+          deleteSpeed
+        );
+        return () => clearTimeout(timer);
       } else {
         setIsDeleting(false);
         setIndex((prev) => (prev + 1) % texts.length);
       }
     }
-  }, [displayText, isDeleting, index, texts, started, typingSpeed, deleteSpeed, pauseDuration]);
+  }, [displayText, isDeleting, index, texts, started, speed, deleteSpeed, pauseDuration]);
 
   return displayText;
 }
 
+function useLiveClock() {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, "0");
+      const m = String(now.getMinutes()).padStart(2, "0");
+      const s = String(now.getSeconds()).padStart(2, "0");
+      setTime(`${h}:${m}:${s}`);
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return time;
+}
+
+function useScrollPosition() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return scrolled;
+}
+
+// ========================================
 // Components
-function FadeIn({ children, delay = 0, style = {}, className = "" }) {
+// ========================================
+
+function FadeIn({ children, delay = 0, className = "" }) {
   const [ref, inView] = useInView(0.1);
+
   return (
-    <div ref={ref} style={{
-      opacity: inView ? 1 : 0,
-      transform: inView ? "translateY(0)" : "translateY(32px)",
-      transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
-      ...style
-    }} className={className}>
+    <div
+      ref={ref}
+      className={`fade-in ${className}`}
+      style={{
+        opacity: inView ? 1 : 0,
+        transform: inView ? "translateY(0)" : "translateY(30px)",
+        transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
+      }}
+    >
       {children}
     </div>
   );
 }
 
-function AnimatedBackground() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+function Button({ children, variant = "primary", href, className = "" }) {
+  const classes = `btn btn-${variant} ${className}`;
+
+  if (href) {
+    return (
+      <a href={href} className={classes}>
+        {children}
+      </a>
+    );
+  }
+
+  return <button className={classes}>{children}</button>;
+}
+
+function Navigation() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const scrolled = useScrollPosition();
 
   useEffect(() => {
-    const handleMove = (e) => {
-      setPosition({
-        x: (e.clientX / window.innerWidth - 0.5) * 20,
-        y: (e.clientY / window.innerHeight - 0.5) * 20,
-      });
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
     };
-    window.addEventListener("mousemove", handleMove);
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, []);
+  }, [mobileOpen]);
 
   return (
-    <div style={{
-      position: "absolute",
-      inset: 0,
-      overflow: "hidden",
-      pointerEvents: "none",
-    }}>
-      {/* Gradient orbs */}
-      <div style={{
-        position: "absolute",
-        width: 600,
-        height: 600,
-        borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(0,0,0,0.06) 0%, transparent 70%)",
-        top: "20%",
-        left: "50%",
-        transform: `translate(${-280 + position.x}px, ${-80 + position.y}px)`,
-        transition: "transform 0.4s ease-out",
-      }} />
-      <div style={{
-        position: "absolute",
-        width: 400,
-        height: 400,
-        borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(0,0,0,0.04) 0%, transparent 70%)",
-        bottom: "10%",
-        right: "10%",
-        transform: `translate(${position.x * 1.5}px, ${position.y * 1.5}px)`,
-        transition: "transform 0.5s ease-out",
-      }} />
-    </div>
+    <nav className={`nav ${scrolled ? "scrolled" : ""}`}>
+      <div className="nav-container">
+        <a href="#home" className="nav-logo">
+          Dev<span>Sir</span>
+        </a>
+
+        <ul className={`nav-links ${mobileOpen ? "open" : ""}`}>
+          {NAV_LINKS.map((link) => (
+            <li key={link.name}>
+              <a
+                href={link.href}
+                className="nav-link"
+                onClick={() => setMobileOpen(false)}
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          className="nav-mobile-toggle"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
+        >
+          {mobileOpen ? "✕" : "☰"}
+        </button>
+      </div>
+    </nav>
   );
 }
 
-function ProjectCard({ project, index }) {
-  const [flipped, setFlipped] = useState(false);
-  const [ref, inView] = useInView(0.15);
+const TECH_ORBIT = [
+  { label: "React", angle: 0, color: "#61DAFB" },
+  { label: "Node.js", angle: 30, color: "#8CC84B" },
+  { label: "MongoDB", angle: 60, color: "#4DB33D" },
+  { label: "Express", angle: 90, color: "#d4a574" },
+  { label: "TypeScript", angle: 120, color: "#3178C6" },
+  { label: "Next.js", angle: 150, color: "#f5f5f5" },
+  { label: "Python", angle: 180, color: "#3776AB" },
+  { label: "PostgreSQL", angle: 210, color: "#336791" },
+  { label: "Docker", angle: 240, color: "#2496ED" },
+  { label: "Tailwind", angle: 270, color: "#06B6D4" },
+  { label: "AWS", angle: 300, color: "#FF9900" },
+  { label: "GraphQL", angle: 330, color: "#E10098" },
+];
+
+// const TECH_ORBIT = [
+//   { label: "React", angle: 0, color: "#61DAFB" },
+//   { label: "Node.js", angle: 60, color: "#8CC84B" },
+//   { label: "MongoDB", angle: 120, color: "#4DB33D" },
+//   { label: "Express", angle: 180, color: "#d4a574" },
+//   { label: "TypeScript", angle: 240, color: "#3178C6" },
+//   { label: "Next.js", angle: 300, color: "#f5f5f5" },
+// ];
+
+function HeroVisual() {
+  const [rotation, setRotation] = useState(0);
+
+  useEffect(() => {
+    let frame;
+    let last = 0;
+    const animate = (ts) => {
+      if (ts - last > 16) {
+        setRotation((r) => (r + 0.25) % 360);
+        last = ts;
+      }
+      frame = requestAnimationFrame(animate);
+    };
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const ORBIT_RADIUS = 130;
 
   return (
-    <div
-      ref={ref}
-      onMouseEnter={() => setFlipped(true)}
-      onMouseLeave={() => setFlipped(false)}
-      style={{
-        perspective: "1000px",
-        height: 320,
-        cursor: "pointer",
-      }}
-    >
-      <div style={{
-        position: "relative",
-        width: "100%",
-        height: "100%",
-        transformStyle: "preserve-3d",
-        transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
-        transition: "transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
-      }}>
-        {/* Front */}
-        <div style={{
-          position: "absolute",
-          inset: 0,
-          backfaceVisibility: "hidden",
-          background: "#fff",
-          border: "1px solid #eee",
-          padding: 36,
-          transition: "box-shadow 0.3s, transform 0.3s",
-          ...(flipped && { boxShadow: "0 16px 48px rgba(0,0,0,0.12)", transform: "scale(1.02)" }),
-        }}>
-          <div style={{ fontSize: "11px", color: "#bbb", letterSpacing: "0.1em", marginBottom: "20px" }}>
-            0{index + 1}
-          </div>
-          <h3 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "24px", fontStyle: "italic", marginBottom: "14px" }}>
-            {project.title}
-          </h3>
-          <p style={{ fontSize: "13px", color: "#777", lineHeight: 1.7, marginBottom: "24px" }}>
-            {project.desc}
-          </p>
-          <div style={{ marginBottom: "24px" }}>
-            {project.tags.map(t => (
-              <span key={t} style={{
-                display: "inline-block",
-                padding: "3px 10px",
-                background: "#f4f4f2",
-                fontSize: "11px",
-                letterSpacing: "0.05em",
-                color: "#666",
-                margin: "3px 3px 0 0",
-              }}>
-                {t}
-              </span>
-            ))}
-          </div>
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              display: "inline-block",
-              padding: "8px 20px",
-              border: "1.5px solid #111",
-              background: "transparent",
-              color: "#111",
-              fontSize: "12px",
-              fontWeight: 500,
-              letterSpacing: "0.06em",
-              transition: "all 0.2s",
-            }}
-          >
-            View Project →
-          </a>
+    <div className="hero-visual">
+      {/* Decorative outer ring */}
+      <div className="hero-ring hero-ring-outer"></div>
+      <div className="hero-ring hero-ring-mid"></div>
+
+      {/* Code Card */}
+      <div className="hero-code-card">
+        <div className="hero-code-header">
+          <span className="hero-code-dot" style={{ background: "#ff5f57" }}></span>
+          <span className="hero-code-dot" style={{ background: "#febc2e" }}></span>
+          <span className="hero-code-dot" style={{ background: "#28c840" }}></span>
+          <span className="hero-code-filename">dev.js</span>
         </div>
-        {/* Back */}
-        <div style={{
-          position: "absolute",
-          inset: 0,
-          backfaceVisibility: "hidden",
-          transform: "rotateY(180deg)",
-          background: "#111",
-          padding: 36,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          textAlign: "center",
-        }}>
-          <h3 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "28px", fontStyle: "italic", color: "#fafaf8", marginBottom: "16px" }}>
-            {project.title}
-          </h3>
-          <p style={{ fontSize: "14px", color: "#888", lineHeight: 1.7, marginBottom: "24px" }}>
-            Click to view the live project
-          </p>
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              display: "inline-block",
-              padding: "12px 28px",
-              background: "#fafaf8",
-              color: "#111",
-              fontSize: "13px",
-              fontWeight: 500,
-              letterSpacing: "0.06em",
-              transition: "opacity 0.2s",
-            }}
-          >
-            Visit Site
-          </a>
+        <div className="hero-code-body">
+          <div className="hero-code-line">
+            <span className="code-kw">const</span>{" "}
+            <span className="code-var">devSir</span>{" = {"}
+          </div>
+          <div className="hero-code-line indent">
+            <span className="code-key">stack</span>:{" "}
+            <span className="code-str">"Full-Stack"</span>,
+            {/* <span className="code-str">"MERN"</span>, */}
+          </div>
+          <div className="hero-code-line indent">
+            <span className="code-key">passion</span>:{" "}
+            <span className="code-num">Infinity</span>,
+          </div>
+          <div className="hero-code-line indent">
+            <span className="code-key">available</span>:{" "}
+            <span className="code-bool">true</span>,
+          </div>
+          <div className="hero-code-line">
+            {"};"}
+          </div>
+          <div className="hero-code-line" style={{ marginTop: "0.5rem" }}>
+            <span className="code-fn">devSir</span>
+            <span className="code-kw">.build(</span>
+            <span className="code-str">"future"</span>
+            <span className="code-kw">);</span>
+          </div>
         </div>
+      </div>
+
+      {/* Orbiting tech badges */}
+      <div className="hero-orbit-container">
+        {TECH_ORBIT.map((tech, i) => {
+          const angleDeg = (tech.angle + rotation) % 360;
+          const angleRad = (angleDeg * Math.PI) / 180;
+          const x = Math.cos(angleRad) * ORBIT_RADIUS;
+          const y = Math.sin(angleRad) * ORBIT_RADIUS;
+          return (
+            <div
+              key={tech.label}
+              className="hero-orbit-badge"
+              style={{
+                transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
+                borderColor: tech.color + "55",
+                color: tech.color,
+              }}
+            >
+              {tech.label}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Status pill */}
+      <div className="hero-visual-status">
+        <span className="hero-visual-status-dot"></span>
+        Crafting since 2022
       </div>
     </div>
   );
 }
 
-function ScrollToTopButton({ visible }) {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+function Hero() {
+  const typedText = useTypingEffect(TYPING_TEXTS);
 
   return (
-    <div
-      onClick={scrollToTop}
-      style={{
-        position: "fixed",
-        bottom: 32,
-        right: 32,
-        width: 48,
-        height: 48,
-        borderRadius: "50%",
-        background: "#111",
-        color: "#fafaf8",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        cursor: "pointer",
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(16px)",
-        transition: "all 0.3s ease",
-        zIndex: 90,
-        boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
-      }}
-    >
-      <span style={{ fontSize: "18px", marginTop: "-2px" }}>↑</span>
-    </div>
-  );
-}
-
-export default function DevSirPortfolio() {
-  const [active, setActive] = useState("Home");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const [pageLoaded, setPageLoaded] = useState(false);
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
-
-  const typingTexts = [
-    "I build clean, scalable web applications using the MERN stack — from sleek portfolios to full CRM systems and e-commerce platforms.",
-    "I create intuitive user experiences with React and modern JavaScript.",
-    "Let's build something amazing together.",
-  ];
-
-  const displayText = useTypingText(typingTexts, 60, 35, 2500);
-
-  // Page load animation
-  useEffect(() => {
-    setTimeout(() => setPageLoaded(true), 100);
-  }, []);
-
-  // Scroll handlers
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      setScrolled(scrollY > 40);
-      setShowScrollTop(scrollY > 600);
-
-      // Update active section
-      const sections = NAV_LINKS.map(l => document.getElementById(l.toLowerCase()));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section) {
-          const rect = section.getBoundingClientRect();
-          if (rect.top <= 120) {
-            setActive(NAV_LINKS[i]);
-            break;
-          }
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollTo = (id) => {
-    const el = document.getElementById(id.toLowerCase());
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    setActive(id);
-    setMenuOpen(false);
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSent(true);
-    setFormData({ name: "", email: "", message: "" });
-    setTimeout(() => setSent(false), 4000);
-  };
-
-  return (
-    <div style={{
-      fontFamily: "'DM Sans', sans-serif",
-      background: "#fafaf8",
-      color: "#111",
-      minHeight: "100vh",
-      opacity: pageLoaded ? 1 : 0,
-      transition: "opacity 0.5s ease",
-    }}>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        ::selection { background: #111; color: #fafaf8; }
-        a { color: inherit; text-decoration: none; }
-        .nav-link { cursor: pointer; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; color: #555; transition: color 0.2s; position: relative; }
-        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #111; transform: scaleX(0); transition: transform 0.2s; }
-        .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
-        .nav-link:hover, .nav-link.active { color: #111; }
-        .btn-primary { display: inline-block; padding: 13px 32px; background: #111; color: #fafaf8; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; }
-        .btn-primary:hover { background: #333; transform: translateY(-1px); }
-        .btn-outline { display: inline-block; padding: 12px 28px; border: 1.5px solid #111; background: transparent; color: #111; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; transition: all 0.2s; }
-        .btn-outline:hover { background: #111; color: #fafaf8; }
-        .skill-tag { display: inline-block; padding: 5px 14px; border: 1px solid #ddd; font-size: 12px; letter-spacing: 0.04em; color: #555; margin: 4px; transition: all 0.2s; }
-        .skill-tag:hover { border-color: #111; color: #111; }
-        .social-link { width: 40px; height: 40px; border: 1px solid #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #666; transition: all 0.2s; }
-        .social-link:hover { border-color: #111; color: #111; background: transparent; }
-        input, textarea { width: 100%; padding: 14px 0; border: none; border-bottom: 1.5px solid #ddd; background: transparent; font-family: inherit; font-size: 14px; color: #111; outline: none; transition: border-color 0.2s; resize: none; }
-        input:focus, textarea:focus { border-bottom-color: #111; }
-        input::placeholder, textarea::placeholder { color: #aaa; }
-        .divider { width: 48px; height: 2px; background: #111; margin: 20px 0 40px; }
-        .section-label { font-size: 11px; letter-spacing: 0.15em; color: #999; textTransform: "uppercase", margin-bottom: 12px; }
-        @media (max-width: 768px) {
-          .hero-title { font-size: clamp(48px, 14vw, 72px) !important; }
-          .projects-grid { grid-template-columns: 1fr !important; }
-          .skills-grid { grid-template-columns: 1fr 1fr !important; }
-          .contact-grid { grid-template-columns: 1fr !important; }
-          .mobile-menu { display: flex !important; }
-          .desktop-nav { display: none !important; }
-          nav { padding: 16px 20px !important; }
-          section { padding: 80px 20px 60px !important; }
-          footer { padding: 20px !important; flex-direction: column; gap: 16px; text-align: center; }
-        }
-      `}</style>
-
-      {/* NAV */}
-      <nav style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 100,
-        padding: "20px 48px",
-        background: scrolled ? "rgba(250,250,248,0.92)" : "transparent",
-        backdropFilter: scrolled ? "blur(12px)" : "none",
-        borderBottom: scrolled ? "1px solid #eee" : "none",
-        transition: "all 0.3s",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-      }}>
-        <div onClick={() => scrollTo("Home")} style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: "8px" }}>
-          <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: "22px", fontStyle: "italic" }}>Dev</span>
-          <span style={{ fontSize: "22px", fontWeight: 600, letterSpacing: "-0.02em" }}>Sir</span>
-          {/* Available dot */}
-          <span style={{
-            width: 8,
-            height: 8,
-            borderRadius: "50%",
-            background: "#22c55e",
-            marginLeft: "2px",
-            boxShadow: "0 0 0 2px rgba(34,197,94,0.2)",
-          }} title="Available for work" />
-          <span style={{ fontSize: "11px", color: "#999", letterSpacing: "0.1em", display: "none" }}>/ Dev Nasir</span>
-        </div>
-        <div className="desktop-nav" style={{ display: "flex", gap: "36px" }}>
-          {NAV_LINKS.map(l => (
-            <span key={l} className={`nav-link${active === l ? " active" : ""}`} onClick={() => scrollTo(l)}>{l}</span>
-          ))}
-        </div>
-        <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-          <a href="mailto:hello@devsir.me" className="btn-primary" style={{ fontSize: "12px", padding: "10px 22px" }}>Hire Me</a>
-          <div
-            className="mobile-menu"
-            style={{
-              display: "none",
-              flexDirection: "column",
-              gap: "5px",
-              cursor: "pointer",
-              padding: "4px",
-            }}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <span style={{
-              width: 22,
-              height: 2,
-              background: "#111",
-              display: "block",
-              transition: "transform 0.2s",
-              transform: menuOpen ? "rotate(45deg) translateY(7px)" : "none"
-            }} />
-            <span style={{
-              width: 22,
-              height: 2,
-              background: "#111",
-              display: "block",
-              opacity: menuOpen ? 0 : 1,
-              transition: "opacity 0.2s"
-            }} />
-            <span style={{
-              width: 22,
-              height: 2,
-              background: "#111",
-              display: "block",
-              transition: "transform 0.2s",
-              transform: menuOpen ? "rotate(-45deg) translateY(-7px)" : "none"
-            }} />
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: "#fafaf8",
-          zIndex: 99,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "32px",
-        }}>
-          {NAV_LINKS.map(l => (
-            <span
-              key={l}
-              style={{
-                fontSize: "28px",
-                fontFamily: "'DM Serif Display', serif",
-                fontStyle: "italic",
-                cursor: "pointer",
-              }}
-              onClick={() => scrollTo(l)}
-            >
-              {l}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {/* HERO */}
-      <section id="home" style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        padding: "120px 48px 80px",
-        position: "relative",
-        overflow: "hidden",
-      }}>
-        <AnimatedBackground />
-        <div style={{ maxWidth: 900, width: "100%", position: "relative", zIndex: 1 }}>
-          <FadeIn delay={0.1}>
-            <p className="section-label">Full Stack Developer</p>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <h1 className="hero-title" style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: "clamp(56px, 10vw, 110px)",
-              lineHeight: 1.0,
-              letterSpacing: "-0.03em",
-              margin: "16px 0 32px",
-            }}>
-              Dev<br />
-              <span style={{ fontStyle: "italic", color: "#444" }}>Nasir</span>
-            </h1>
-          </FadeIn>
-          <FadeIn delay={0.35}>
-            <p style={{
-              fontSize: "18px",
-              color: "#666",
-              maxWidth: 500,
-              lineHeight: 1.7,
-              marginBottom: "16px",
-              fontWeight: 300,
-              minHeight: "54px",
-            }}>
-              {displayText}
-              <span style={{
-                display: "inline-block",
-                width: "2px",
-                height: "1.2em",
-                background: "#111",
-                marginLeft: "2px",
-                animation: "blink 1s step-end infinite",
-                verticalAlign: "text-bottom",
-              }} />
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.45}>
-            <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", marginBottom: "48px" }}>
-              <button className="btn-primary" onClick={() => scrollTo("Projects")}>View Work</button>
-              <button className="btn-outline" onClick={() => scrollTo("Contact")}>Get In Touch</button>
-            </div>
-          </FadeIn>
-
-          {/* Social Links */}
-          <FadeIn delay={0.5}>
-            <div style={{ display: "flex", gap: "12px", marginBottom: "48px" }}>
-              {SOCIAL_LINKS.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="social-link"
-                  title={social.name}
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
-          </FadeIn>
-
-          {/* Stats */}
-          <FadeIn delay={0.55}>
-            <div style={{ display: "flex", gap: "48px", flexWrap: "wrap" }}>
-              {[["MERN", "Stack"], ["3+", "Projects"], ["2026", "Active"]].map(([num, label]) => (
-                <div key={label}>
-                  <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: "36px", fontStyle: "italic" }}>{num}</div>
-                  <div style={{ fontSize: "11px", color: "#999", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: "4px" }}>{label}</div>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-        </div>
-        <style>{`
-          @keyframes blink { 50% { opacity: 0; } }
-        `}</style>
-      </section>
-
-      {/* SKILLS */}
-      <section id="skills" style={{ padding: "100px 48px", background: "#fff", borderTop: "1px solid #eee" }}>
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <FadeIn>
-            <p className="section-label">What I Know</p>
-            <h2 style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: "clamp(36px, 5vw, 52px)",
-              fontStyle: "italic",
-              lineHeight: 1.1,
-            }}>
-              Skills &<br />Technologies
-            </h2>
-            <div className="divider" />
-          </FadeIn>
-          <div className="skills-grid" style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(4, 1fr)",
-            gap: "40px",
-          }}>
-            {SKILLS.map((s, i) => (
-              <FadeIn key={s.category} delay={i * 0.1}>
-                <div>
-                  <h3 style={{
-                    fontSize: "12px",
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase",
-                    color: "#999",
-                    marginBottom: "16px",
-                  }}>
-                    {s.category}
-                  </h3>
-                  <div>
-                    {s.items.map(item => (
-                      <span key={item} className="skill-tag">{item}</span>
-                    ))}
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PROJECTS */}
-      <section id="projects" style={{ padding: "100px 48px", background: "#fafaf8", borderTop: "1px solid #eee" }}>
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <FadeIn>
-            <p className="section-label">What I've Built</p>
-            <h2 style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: "clamp(36px, 5vw, 52px)",
-              fontStyle: "italic",
-              lineHeight: 1.1,
-            }}>
-              Selected<br />Projects
-            </h2>
-            <div className="divider" />
-          </FadeIn>
-          <div className="projects-grid" style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: "24px",
-          }}>
-            {PROJECTS.map((p, i) => (
-              <FadeIn key={p.title} delay={i * 0.12}>
-                <ProjectCard project={p} index={i} />
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT */}
-      <section id="contact" style={{
-        padding: "100px 48px",
-        background: "#111",
-        color: "#fafaf8",
-        borderTop: "1px solid #222",
-      }}>
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <FadeIn>
-            <p style={{
-              fontSize: "11px",
-              letterSpacing: "0.15em",
-              color: "#666",
-              textTransform: "uppercase",
-              marginBottom: "12px",
-            }}>
-              Let's Talk
-            </p>
-            <h2 style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: "clamp(36px, 5vw, 52px)",
-              fontStyle: "italic",
-              lineHeight: 1.1,
-              color: "#fafaf8",
-            }}>
-              Get In<br />Touch
-            </h2>
-            <div style={{
-              width: 48,
-              height: 2,
-              background: "#fafaf8",
-              margin: "20px 0 40px",
-            }} />
-          </FadeIn>
-          <div className="contact-grid" style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "80px",
-          }}>
+    <section id="home" className="hero">
+      <div className="container">
+        <div className="hero-layout">
+          <div className="hero-content">
             <FadeIn>
-              <p style={{ fontSize: "15px", color: "#888", lineHeight: 1.8, marginBottom: "40px" }}>
-                Have a project in mind? Looking for a developer to build your next web application? I'd love to hear from you.
+              <div className="hero-label">
+                <span className="hero-label-dot"></span>
+                Available for work
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.1}>
+              <h1 className="hero-title">
+                Building digital
+                <br />
+                experiences that
+                <br />
+                <span className="hero-title-accent">matter.</span>
+              </h1>
+            </FadeIn>
+
+            <FadeIn delay={0.2}>
+              <p className="hero-subtitle">
+                I'm a passionate full-stack developer crafting robust web
+                applications with the MERN stack. I transform complex problems
+                into elegant, user-friendly solutions.
               </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                {[["Email", "hello@devsir.me"], ["Location", "Pakistan"], ["Available", "For Freelance"]].map(([label, val]) => (
-                  <div key={label}>
-                    <div style={{
-                      fontSize: "10px",
-                      letterSpacing: "0.15em",
-                      color: "#555",
-                      textTransform: "uppercase",
-                      marginBottom: "4px",
-                    }}>
-                      {label}
-                    </div>
-                    <div style={{ fontSize: "14px", color: "#ccc" }}>{val}</div>
+            </FadeIn>
+
+            <FadeIn delay={0.3}>
+              <div className="hero-typed-text">
+                {typedText}
+                <span className="cursor-blink">|</span>
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.4}>
+              <div className="hero-actions">
+                <Button href="#projects" variant="primary">
+                  View Projects
+                </Button>
+                <Button href="#contact" variant="secondary">
+                  Get in Touch
+                </Button>
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.5}>
+              <div className="hero-stats">
+                {STATS.map((stat, i) => (
+                  <div key={i} className="hero-stat">
+                    <div className="hero-stat-number">{stat.number}</div>
+                    <div className="hero-stat-label">{stat.label}</div>
                   </div>
                 ))}
               </div>
             </FadeIn>
-            <FadeIn delay={0.15}>
-              {sent ? (
-                <div style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  height: "100%",
-                  flexDirection: "column",
-                  gap: "16px",
-                }}>
-                  <div style={{
-                    fontSize: "48px",
-                    fontFamily: "'DM Serif Display', serif",
-                    fontStyle: "italic",
-                    color: "#fafaf8",
-                  }}>
-                    ✓
-                  </div>
-                  <p style={{ color: "#888", fontSize: "14px" }}>Message sent! I'll get back to you soon.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
-                  {["name", "email", "message"].map(field => (
-                    field === "message" ? (
-                      <textarea
-                        key={field}
-                        rows={4}
-                        placeholder={field.charAt(0).toUpperCase() + field.slice(1)}
-                        value={formData[field]}
-                        onChange={e => setFormData(p => ({ ...p, [field]: e.target.value }))}
-                        required
-                        style={{ color: "#fafaf8", borderBottomColor: "#333" }}
-                      />
-                    ) : (
-                      <input
-                        key={field}
-                        type={field === "email" ? "email" : "text"}
-                        placeholder={field.charAt(0).toUpperCase() + field.slice(1)}
-                        value={formData[field]}
-                        onChange={e => setFormData(p => ({ ...p, [field]: e.target.value }))}
-                        required
-                        style={{ color: "#fafaf8", borderBottomColor: "#333" }}
-                      />
-                    )
-                  ))}
-                  <button
-                    type="submit"
-                    style={{
-                      alignSelf: "flex-start",
-                      padding: "13px 32px",
-                      background: "#fafaf8",
-                      color: "#111",
-                      border: "none",
-                      fontSize: "13px",
-                      fontWeight: 500,
-                      letterSpacing: "0.06em",
-                      cursor: "pointer",
-                      fontFamily: "inherit",
-                      transition: "opacity 0.2s",
-                    }}
-                  >
-                    Send Message
-                  </button>
-                </form>
-              )}
-            </FadeIn>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* FOOTER */}
-      <footer style={{
-        padding: "28px 48px",
-        background: "#0a0a0a",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: "12px",
-      }}>
-        <span style={{ fontFamily: "'DM Serif Display', serif", fontStyle: "italic", fontSize: "18px", color: "#fafaf8" }}>
-          DevSir
-        </span>
-        <span style={{ fontSize: "12px", color: "#555" }}>© 2026 Dev Nasir — devsir.me</span>
-        <div style={{ display: "flex", gap: "20px" }}>
-          {["GitHub", "LinkedIn"].map(s => (
-            <a
-              key={s}
-              href="#"
-              style={{
-                fontSize: "12px",
-                color: "#555",
-                letterSpacing: "0.06em",
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={e => e.target.style.color = "#fafaf8"}
-              onMouseLeave={e => e.target.style.color = "#555"}
-            >
-              {s}
-            </a>
+      {/* Visual — absolutely centered in the hero, independent of content height */}
+      <div className="hero-visual-wrapper">
+        <HeroVisual />
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="section">
+      <div className="container">
+        <div className="section-header">
+          <FadeIn>
+            <div className="section-label">Expertise</div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <h2 className="section-title">Skills & Technologies</h2>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <p className="section-subtitle">
+              A comprehensive toolkit built over years of real-world projects
+              and continuous learning.
+            </p>
+          </FadeIn>
+        </div>
+
+        <div className="skills-grid">
+          {SKILLS.map((skill, i) => (
+            <FadeIn key={skill.category} delay={i * 0.1}>
+              <div className="skill-card">
+                <div className="skill-icon"><skill.icon /></div>
+                <h3 className="skill-category">{skill.category}</h3>
+                <div className="skill-items">
+                  {skill.items.map((item) => (
+                    <span key={item} className="skill-tag">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </FadeIn>
           ))}
         </div>
-      </footer>
+      </div>
+    </section>
+  );
+}
 
-      {/* Scroll to Top Button */}
-      <ScrollToTopButton visible={showScrollTop} />
+function Projects() {
+  return (
+    <section id="projects" className="section">
+      <div className="container">
+        <div className="section-header">
+          <FadeIn>
+            <div className="section-label">Work</div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <h2 className="section-title">Featured Projects</h2>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <p className="section-subtitle">
+              A selection of projects that showcase my problem-solving abilities
+              and attention to detail.
+            </p>
+          </FadeIn>
+        </div>
+
+        <div className="projects-grid">
+          {PROJECTS.map((project, i) => (
+            <FadeIn key={project.title} delay={i * 0.15}>
+              <article className="project-card">
+                <div className="project-image">
+                  <span className="project-image-icon">{project.icon}</span>
+                </div>
+                <div className="project-content">
+                  <h3 className="project-title">{project.title}</h3>
+                  <p className="project-desc">{project.desc}</p>
+                  <div className="project-tags">
+                    {project.tags.map((tag) => (
+                      <span key={tag} className="project-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                  >
+                    View Project
+                    <span className="project-link-arrow">→</span>
+                  </a>
+                </div>
+              </article>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BentoGrid() {
+  const time = useLiveClock();
+
+  return (
+    <section className="bento-section">
+      <div className="container">
+        <FadeIn>
+          <div className="bento-grid">
+            {/* Status Card - Full Width */}
+            <div className="bento-card full-width">
+              <div className="bento-status">
+                <div className="bento-status-indicator"></div>
+                <div>
+                  <div className="bento-value">
+                    Available for{" "}
+                    <span className="bento-value-accent">freelance</span>
+                  </div>
+                  <div className="bento-subtext">
+                    Open to new opportunities and collaborations
+                  </div>
+                </div>
+                <div className="bento-location">PKT · UTC+5</div>
+              </div>
+            </div>
+
+            {/* Clock Card */}
+            <div className="bento-card">
+              <div className="bento-label">Local Time</div>
+              <div className="bento-value">{time || "--:--:--"}</div>
+            </div>
+
+            {/* Projects Card */}
+            <div className="bento-card">
+              <div className="bento-label">Projects</div>
+              <div className="bento-value">
+                50<span className="bento-value-accent">+</span>
+              </div>
+              <div className="bento-subtext">Completed</div>
+            </div>
+
+            {/* Experience Card */}
+            <div className="bento-card">
+              <div className="bento-label">Experience</div>
+              <div className="bento-value">
+                3<span className="bento-value-accent">+</span>
+              </div>
+              <div className="bento-subtext">Years</div>
+            </div>
+
+            {/* Response Time Card */}
+            <div className="bento-card">
+              <div className="bento-label">Response</div>
+              <div className="bento-value">&lt;24h</div>
+              <div className="bento-subtext">Avg. response</div>
+            </div>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="contact">
+      <div className="container">
+        <div className="contact-content">
+          <FadeIn>
+            <div className="section-label">Contact</div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <h2 className="contact-title">Let's Work Together</h2>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <p className="contact-subtitle">
+              Have a project in mind or want to collaborate? I'd love to hear
+              from you.
+            </p>
+          </FadeIn>
+          <FadeIn delay={0.3}>
+            <a href="mailto:hello@devsir.me" className="contact-email">
+              hello@devsir.me
+            </a>
+          </FadeIn>
+          <FadeIn delay={0.4}>
+            <div className="social-links">
+              {SOCIAL_LINKS.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label={link.name}
+                >
+                  <link.icon />
+                </a>
+              ))}
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <p className="footer-text">
+          © {new Date().getFullYear()} DevSir. All rights reserved.
+        </p>
+        {/* <p className="footer-text">
+          © {new Date().getFullYear()} DevSir. Made with <span>♥</span> and
+          lots of coffee.
+        </p> */}
+      </div>
+    </footer>
+  );
+}
+
+function BackgroundEffects() {
+  return (
+    <div className="background-effects">
+      <div className="bg-gradient bg-gradient-1"></div>
+      <div className="bg-gradient bg-gradient-2"></div>
+      <div className="bg-grid"></div>
     </div>
   );
 }
+
+// ========================================
+// Main App
+// ========================================
+
+function App() {
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      setCursorPos({ x: e.clientX, y: e.clientY });
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+
+    // Add cursor-active class to body
+    document.body.classList.add("cursor-active");
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.body.classList.remove("cursor-active");
+    };
+  }, []);
+
+  return (
+    <div className="app">
+      {/* Custom Cursor */}
+      <div
+        className="cursor-dot"
+        style={{
+          left: cursorPos.x,
+          top: cursorPos.y,
+          transform: "translate(-50%, -50%)",
+        }}
+      ></div>
+      <div
+        className="cursor-outline"
+        style={{
+          left: cursorPos.x,
+          top: cursorPos.y,
+          transform: "translate(-50%, -50%)",
+        }}
+      ></div>
+
+      <BackgroundEffects />
+      <Navigation />
+
+      <main className="main-content">
+        <Hero />
+        <Skills />
+        <Projects />
+        <BentoGrid />
+        <Contact />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
